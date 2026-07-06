@@ -1,0 +1,136 @@
+<%- include("../partials/head",{title:title}) %>
+
+<%- include("../partials/navbar") %>
+
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+    <div class="flex justify-between items-center mb-8">
+
+        <h1 class="text-3xl font-bold">
+            My Tasks
+        </h1>
+
+        <a
+            href="/tasks/create"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg"
+        >
+            + New Task
+        </a>
+
+    </div>
+
+    <% if(tasks.length===0){ %>
+
+        <div class="bg-white rounded-lg shadow p-10 text-center">
+
+            <h2 class="text-2xl font-semibold mb-2">
+                No Tasks Found
+            </h2>
+
+            <p class="text-gray-500">
+                Create your first task.
+            </p>
+
+        </div>
+
+    <% } else { %>
+
+    <div class="overflow-x-auto bg-white shadow rounded-lg">
+
+        <table class="w-full">
+
+            <thead class="bg-gray-100">
+
+                <tr>
+
+                    <th class="p-4 text-left">Title</th>
+
+                    <th class="p-4 text-left">Priority</th>
+
+                    <th class="p-4 text-left">Category</th>
+
+                    <th class="p-4 text-left">Status</th>
+
+                    <th class="p-4 text-left">Due Date</th>
+
+                    <th class="p-4 text-center">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            <% tasks.forEach(task=>{ %>
+
+                <tr class="border-t">
+
+                    <td class="p-4">
+                        <%= task.title %>
+                    </td>
+
+                    <td class="p-4">
+                        <%= task.priority %>
+                    </td>
+
+                    <td class="p-4">
+                        <%= task.category %>
+                    </td>
+
+                    <td class="p-4">
+                        <%= task.status %>
+                    </td>
+
+                    <td class="p-4">
+
+                        <% if(task.dueDate){ %>
+
+                            <%= task.dueDate.toDateString() %>
+
+                        <% } else { %>
+
+                            -
+
+                        <% } %>
+
+                    </td>
+
+                    <td class="p-4 flex gap-2 justify-center">
+
+                        <a
+                            href="/tasks/edit/<%= task._id %>"
+                            class="bg-yellow-500 text-white px-4 py-2 rounded"
+                        >
+                            Edit
+                        </a>
+
+                        <form
+                            action="/tasks/delete/<%= task._id %>"
+                            method="POST"
+                        >
+
+                            <button
+                                class="bg-red-600 text-white px-4 py-2 rounded"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            <% }) %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <% } %>
+
+</div>
+
+<%- include("../partials/footer") %>
