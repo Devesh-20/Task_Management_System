@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 require("dotenv").config();
+const authRoutes = require("./routes/authRoutes");
 
 const connectDB = require("./config/database");
 
@@ -10,6 +11,7 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use("/auth", authRoutes);
 
 // Static files
 app.use(express.static(path.join(__dirname, "public")));
