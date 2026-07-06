@@ -1,33 +1,33 @@
 const express = require("express");
 const path = require("path");
 require("dotenv").config();
-const authRoutes = require("./routes/authRoutes");
 
 const connectDB = require("./config/database");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+connectDB();
+
 // Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use("/auth", authRoutes);
 
-// Static files
+// Static Files
 app.use(express.static(path.join(__dirname, "public")));
 
 // View Engine
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-connectDB();
+// Routes
+app.use("/auth", authRoutes);
 
-// Home Route
 app.get("/", (req, res) => {
-    res.send("Task Management System is running.");
+    res.redirect("/auth/register");
 });
 
-// Start Server
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
