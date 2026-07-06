@@ -2,6 +2,8 @@ const express = require("express");
 const path = require("path");
 require("dotenv").config();
 
+const connectDB = require("./config/database");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -15,6 +17,8 @@ app.use(express.static(path.join(__dirname, "public")));
 // View Engine
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+
+connectDB();
 
 // Home Route
 app.get("/", (req, res) => {
