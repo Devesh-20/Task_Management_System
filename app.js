@@ -10,32 +10,19 @@ dotenv.config();
 
 const app = express();
 
-// ========================
-// MIDDLEWARE
-// ========================
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 
-// ========================
-// VIEW ENGINE
-// ========================
 app.set("view engine", "ejs");
 
-// ========================
-// ROUTES
-// ========================
 app.use("/", authRoutes);
 app.use("/tasks", taskRoutes);
 
-// Home redirect
 app.get("/", (req, res) => {
     res.redirect("/tasks");
 });
 
-// ========================
-// DATABASE + SERVER START
-// ========================
 const PORT = process.env.PORT || 3000;
 const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
 

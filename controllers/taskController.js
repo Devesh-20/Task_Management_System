@@ -1,6 +1,5 @@
 import Task from "../models/Task.js";
 
-// GET ALL + SEARCH + FILTER + STATS
 export const getAllTasks = async (req, res) => {
     try {
         const { search, status, priority } = req.query;
@@ -52,7 +51,6 @@ export const createTask = async (req, res) => {
     }
 };
 
-// EDIT PAGE
 export const getEditTask = async (req, res) => {
     try {
         const task = await Task.findById(req.params.id);
@@ -63,7 +61,7 @@ export const getEditTask = async (req, res) => {
     }
 };
 
-// UPDATE TASK
+
 export const updateTask = async (req, res) => {
     try {
         await Task.findByIdAndUpdate(req.params.id, req.body);
@@ -74,7 +72,6 @@ export const updateTask = async (req, res) => {
     }
 };
 
-// DELETE TASK
 export const deleteTask = async (req, res) => {
     try {
         await Task.findByIdAndDelete(req.params.id);
