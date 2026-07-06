@@ -1,0 +1,59 @@
+<%- include("../partials/head", { title: title }) %>
+
+<%- include("../partials/navbar") %>
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <div class="bg-white shadow-lg rounded-xl p-8">
+
+        <h1 class="text-4xl font-bold mb-2">
+            Welcome, <%= user.name %>
+        </h1>
+
+        <p class="text-gray-600 mb-8">
+            <%= user.email %>
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div class="bg-blue-100 rounded-lg p-6">
+                <h2 class="text-xl font-semibold">Total Tasks</h2>
+                <p class="text-4xl font-bold mt-4">0</p>
+            </div>
+
+            <div class="bg-green-100 rounded-lg p-6">
+                <h2 class="text-xl font-semibold">Completed</h2>
+                <p class="text-4xl font-bold mt-4">0</p>
+            </div>
+
+            <div class="bg-yellow-100 rounded-lg p-6">
+                <h2 class="text-xl font-semibold">Pending</h2>
+                <p class="text-4xl font-bold mt-4">0</p>
+            </div>
+
+        </div>
+
+        <div class="mt-10">
+
+            <h2 class="text-2xl font-semibold mb-4">
+                Quick Actions
+            </h2>
+
+            <div class="flex gap-4">
+
+                <a
+                    href="/auth/logout"
+                    class="bg-red-600 text-white px-5 py-3 rounded-lg hover:bg-red-700"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>

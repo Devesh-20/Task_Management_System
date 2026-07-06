@@ -1,33 +1,51 @@
-const express = require("express");
-const path = require("path");
-require("dotenv").config();
+import express from "express";
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
 
-const connectDB = require("./config/database");
-const authRoutes = require("./routes/authRoutes");
+import taskRoutes from "./routes/taskRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+
+dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
-connectDB();
-
-// Middleware
+// ========================
+// MIDDLEWARE
+// ========================
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(cookieParser());
 
-// Static Files
-app.use(express.static(path.join(__dirname, "public")));
-
-// View Engine
+// ========================
+// VIEW ENGINE
+// ========================
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
 
-// Routes
-app.use("/auth", authRoutes);
+// ========================
+// ROUTES
+// ========================
+app.use("/", authRoutes);
+app.use("/tasks", taskRoutes);
 
+// Home redirect
 app.get("/", (req, res) => {
-    res.redirect("/auth/register");
+    res.redirect("/tasks");
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-});
+// ========================
+// DATABASE + SERVER START
+// ========================
+const PORT = process.env.PORT || 3000;
+const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
+
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => {
+        console.log("MongoDB Connected");
+        app.listen(PORT, () => {
+            console.log(` Server running at: ${BASE_URL}`);
+        });
+    })
+    .catch((err) => {
+        console.log("MongoDB Connection Error:", err);
+    });
